@@ -1,6 +1,7 @@
 {
   "name": "kg-harmony-ai-workbench",
-  "version": "1.11.3",
+  "version": "1.11.4",
+  "license": "MIT",
   "private": true,
   "workspaces": [
     "packages/android-harmony-kb",
@@ -41,6 +42,7 @@
     "cloud-agent:smoke:runtime": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-ts.mjs --experimental-strip-types scripts/smoke-cloud-agent-runtime.mjs",
     "cloud-agent:smoke:live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-ts.mjs --experimental-strip-types scripts/smoke-cloud-agent-live.mjs",
     "test:cloud-agent": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-ts.mjs --experimental-strip-types --test --test-concurrency=4 src/server/modules/cloud-agent/*.test.ts src/features/cloud-agent/*.test.ts",
+    "test:harness-pair": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-ts.mjs --experimental-strip-types scripts/test-harness-pair.mjs",
     "prepare:opencode-workspace": "node scripts/prepare-opencode-workspace.mjs",
     "render:opencode-config": "node scripts/render-opencode-config.mjs",
     "validate:workspace-apps": "node scripts/validate-workspace-apps.mjs",

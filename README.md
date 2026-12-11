@@ -1,10 +1,18 @@
 # 鸿蒙 AI 工作台
 
+许可证：[MIT](LICENSE)。第三方材料和外部内容的适用范围见 [NOTICE.md](NOTICE.md)。
+
 面向 Android → HarmonyOS 研发，集成知识查询、源码分析、需求转译、构建验收和提测合入。通过统一配置接入不同源码项目与知识库，支持驻场和专职开发协作。
 
 [文档目录](docs/README.md) · [源码与知识库接入](docs/engineering/integrations/android-external-app-repos.md) · [转译台使用](docs/features/cloud-agent.md) · [开发与部署](docs/engineering/development.md)
 
 转译台的源码编码、构建和设备验收能力由 [Android to Harmony Migration Harness](https://github.com/tencentmusic/android-to-harmony-harness) 提供；使用转译台前请按该项目说明准备 Harness 运行环境。
+
+**版本配套：** 工作台 1.11.3（`b6d3ca378707893070394999a8e7ec65aad1d913`）与 Harness
+初始公开版 1.8.0（`5e8e679bca0971e59918f91c55587e456ac21806`）不兼容，会在 capabilities 阶段失败。
+本工作台使用旧协议，请选择 Harness 仓库的 `compat/workbench-1.11/android-harmony-migration-harness`
+完整配套包，并显式设置 `CLOUD_AGENT_HARNESS_ROOT` 和 `CLOUD_AGENT_HARNESS_PYTHON`。
+安装与跨仓验证见 [工作台与 Harness 接入](docs/engineering/platform-worker-integration.md)。
 
 ## 一、全景架构
 

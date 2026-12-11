@@ -3,13 +3,16 @@
 开发使用 `npm run dev:stack`，生产由 `npm run deploy` 管理 `harmony-cloud-agent-worker`。
 Worker 单实例，与 Web 使用同一个 SQLite；不跨机器共享库文件。
 
+公开版 1.11 必须使用 `compat/workbench-1.11/android-harmony-migration-harness` 配套包；
+安装、版本组合与跨仓验证见 [工作台与 Harness 接入](../engineering/platform-worker-integration.md)。
+
 ## 环境
 
 | 变量 | 作用 / 默认 |
 | --- | --- |
 | `SUB2API_API_KEY` | 模型凭据 |
 | `CLOUD_AGENT_CONCURRENCY` | 默认 2，可降到 1 |
-| `CLOUD_AGENT_HARNESS_ROOT` | 含 `START_HERE.md` 的 Harness 工程 |
+| `CLOUD_AGENT_HARNESS_ROOT` | 旧协议完整配套包目录，含 `START_HERE.md` 与 `migration_harness.py` |
 | `CLOUD_AGENT_HARNESS_PYTHON` | Windows 默认 python，其他平台 python3 |
 | `CLOUD_AGENT_RUNTIME_ROOT` | 缓存、锁和档案，默认 `.runtime/cloud-agent` |
 | `CLOUD_AGENT_WORKTREE_ROOT` | 源码工作树；Windows 建议短路径 |
