@@ -22,6 +22,7 @@
 | --- | --- |
 | [工程架构](engineering/architecture.md) | 运行进程、代码分层、四条主链路、存储与恢复；附运行、分层和转译执行图 |
 | [开发规范](engineering/development.md) | 编码约束、提交、部署和验证 |
+| [工作台与 Harness 接入](engineering/platform-worker-integration.md) | 公开版配套包、握手、跨仓分析验证与恢复 |
 | [源码项目与知识库项目接入](engineering/integrations/android-external-app-repos.md) | Android / HarmonyOS 仓库、App 范围、知识库引用与门户发布；附接入图和配置节选 |
 
 ## 三、运行

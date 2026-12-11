@@ -194,8 +194,7 @@ function shouldRequireL2BeforeRead(
   return (
     (classAnchor && CLASS_RELATION_ANALYZE_RE.test(message)) ||
     CROSS_PLATFORM_ANALYZE_RE.test(message) ||
-    HARMONY_EXPLORE_RE.test(message) ||
-    LIVE_APP_HARMONY_RE.test(message)
+    HARMONY_EXPLORE_RE.test(message)
   )
 }
 
@@ -204,8 +203,7 @@ function isHarmonyScopedQuestion(message: string) {
   if (CONCEPT_ONLY_RE.test(text)) return false
   return (
     CROSS_PLATFORM_ANALYZE_RE.test(text) ||
-    HARMONY_EXPLORE_RE.test(text) ||
-    LIVE_APP_HARMONY_RE.test(text)
+    HARMONY_EXPLORE_RE.test(text)
   )
 }
 

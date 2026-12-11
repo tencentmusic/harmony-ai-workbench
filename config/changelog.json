@@ -1,9 +1,15 @@
 {
   "releases": [
     {
+      "version": "1.11.4",
+      "date": "2026.12.11",
+      "latest": true,
+      "items": ["公开版转译台提供配套 Harness 接入指引与跨仓验证，接错引擎时给出配置提示"]
+    },
+    {
       "version": "1.11.3",
       "date": "2026.10.19",
-      "latest": true,
+      "latest": false,
       "items": [
         "人工审核的鸿蒙原型直接显示渲染图，避免 HTML 脚本过滤造成预览缺失"
       ]

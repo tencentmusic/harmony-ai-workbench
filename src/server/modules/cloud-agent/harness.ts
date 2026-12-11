@@ -121,6 +121,15 @@ export function harnessEnvironment() {
 }
 export async function harnessCommand(args: string[], signal: AbortSignal, timeout = 120000) {
   const root = harnessRoot()
+  const entrypoint = path.join(root, 'skills/android-to-harmony-feature-rollout/scripts/migration_harness.py')
+  try {
+    await access(entrypoint)
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && ['ENOENT', 'ENOTDIR'].includes(String(error.code))) {
+      throw new CloudError('缺少工作台所需的旧协议 Harness 入口。请将 CLOUD_AGENT_HARNESS_ROOT 指向 android-to-harmony-harness 仓库的 compat/workbench-1.11/android-harmony-migration-harness，并配置该包的 CLOUD_AGENT_HARNESS_PYTHON。根目录 1.8.0 新协议包不兼容；不要只复制或重命名入口脚本。详见 docs/engineering/platform-worker-integration.md。', 503)
+    }
+    throw error
+  }
   const env = harnessEnvironment()
   const runDir = args[args.indexOf('--run-dir') + 1]
   const tracked = args.includes('--run-dir') && !['verify', 'status', 'resume', 'visual-preflight'].includes(args[0])
@@ -130,7 +139,7 @@ export async function harnessCommand(args: string[], signal: AbortSignal, timeou
   let child: ChildProcess | undefined
   try {
     const running = execute(process.env.CLOUD_AGENT_HARNESS_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
-      [path.join(root, 'skills/android-to-harmony-feature-rollout/scripts/migration_harness.py'), ...args],
+      [entrypoint, ...args],
       { cwd: root, env, shell: false, windowsHide: true, signal, timeout, maxBuffer: 2 * 1024 * 1024 })
     void running.catch(() => {})
     child = running.child
